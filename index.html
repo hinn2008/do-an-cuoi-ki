@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Du lịch Lâm Đồng – Khám phá du lịch, văn hóa và lễ hội Lâm Đồng</title>
+<meta name="description" content="Website giới thiệu du lịch, văn hóa, lễ hội và ẩm thực tỉnh Lâm Đồng: điểm đến, sự kiện, đặc sản và thông tin hữu ích cho du khách.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pine:#1b4332; --pine-2:#2d6a4f; --leaf:#40916c; --leaf-soft:#d8f3dc;
+  --cream:#fefae0; --cream-2:#faf6e9; --cta:#d9603f; --cta-dark:#b94c2f;
+  --ink:#1f2a24; --muted:#5b6b62; --line:#e3e8e2; --white:#fff;
+  --r:14px; --shadow:0 4px 18px rgba(27,67,50,.08); --shadow-h:0 14px 32px rgba(27,67,50,.16);
+  --nav-h:66px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 8px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;color:var(--ink);background:var(--white);line-height:1.6;font-size:16px}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:"Lora",Georgia,serif;line-height:1.25;margin:0 0 .5em;color:var(--pine)}
+h2{font-size:clamp(1.7rem,3.2vw,2.3rem)}
+h3{font-size:1.15rem}
+p{margin:0 0 1em}
+a{color:var(--pine-2)}
+.container{width:100%;max-width:1200px;margin:0 auto;padding:0 20px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid #f4a261;outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--cream);color:var(--pine);padding:10px 16px;border-radius:8px;z-index:200;font-weight:600}
+.skip:focus{top:10px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:10px;padding:10px 18px;font:600 .95rem "Be Vietnam Pro",sans-serif;cursor:pointer;text-decoration:none;transition:background .2s,transform .2s,box-shadow .2s}
+.btn-cta{background:var(--cta);color:#fff}
+.btn-cta:hover{background:var(--cta-dark);transform:translateY(-1px)}
+.btn-lg{padding:14px 26px;font-size:1.05rem}
+.btn-ghost{background:transparent;border:1.5px solid var(--line);color:var(--pine)}
+.btn-ghost:hover{border-color:var(--leaf);background:var(--leaf-soft)}
+.btn-pine{background:var(--pine);color:#fff}
+.btn-pine:hover{background:var(--pine-2)}
+.ico{width:1.1em;height:1.1em;flex:none}
+
+/* Nav */
+header{position:sticky;top:0;z-index:100;background:var(--pine);box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:var(--nav-h)}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;letter-spacing:.04em;font-size:1.08rem}
+.brand svg{width:28px;height:28px}
+.nav-links{display:flex;align-items:center;gap:4px;list-style:none;margin:0;padding:0}
+.nav-links a{color:#e6f2ea;text-decoration:none;padding:8px 11px;border-radius:8px;font-size:.93rem;font-weight:500;transition:background .2s,color .2s}
+.nav-links a:hover{background:rgba(255,255,255,.1);color:#fff}
+.nav-links a.active{color:var(--cream);background:rgba(254,250,224,.14)}
+.toggler{display:none;background:transparent;border:1.5px solid rgba(255,255,255,.35);border-radius:8px;padding:7px 9px;color:#fff;cursor:pointer}
+@media (max-width:991px){
+  .toggler{display:block}
+  .nav-links{position:absolute;left:0;right:0;top:var(--nav-h);flex-direction:column;align-items:stretch;background:var(--pine);padding:8px 20px 18px;gap:2px;display:none;box-shadow:0 10px 20px rgba(0,0,0,.2)}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:11px 12px}
+}
+
+/* Hero carousel */
+.hero{position:relative;background:var(--pine)}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.slide{position:relative;flex:0 0 100%;min-width:0;scroll-snap-align:start;height:clamp(420px,72vh,640px);display:grid;place-items:center;text-align:center;color:#fff;overflow:hidden}
+.slide .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,30,22,.25),rgba(10,30,22,.55))}
+.slide .cap{position:relative;z-index:1;max-width:820px;padding:0 24px}
+.slide .kicker{display:inline-block;background:rgba(254,250,224,.18);border:1px solid rgba(254,250,224,.4);padding:4px 14px;border-radius:999px;font-size:.85rem;margin-bottom:14px;backdrop-filter:blur(4px)}
+.slide h1,.slide h2.h1{color:#fff;font-size:clamp(2rem,5.2vw,3.6rem);text-shadow:0 2px 14px rgba(0,0,0,.35);margin-bottom:.35em}
+.slide p{font-size:clamp(1rem,1.8vw,1.2rem);opacity:.95;margin-bottom:1.4em}
+.hero-ctrl{position:absolute;top:50%;transform:translateY(-50%);z-index:2;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.35);color:#fff;width:46px;height:46px;border-radius:50%;cursor:pointer;display:grid;place-items:center}
+.hero-ctrl:hover{background:rgba(0,0,0,.45)}
+.hero-ctrl.prev{left:18px}.hero-ctrl.next{right:18px}
+.dots{position:absolute;bottom:18px;left:0;right:0;display:flex;justify-content:center;gap:8px;z-index:2}
+.dots button{width:30px;height:5px;border-radius:3px;border:0;background:rgba(255,255,255,.45);cursor:pointer;padding:0}
+.dots button[aria-current="true"]{background:var(--cream)}
+@media (max-width:600px){.hero-ctrl{display:none}}
+
+/* Search band */
+.search-band{background:var(--pine);padding:26px 0 30px;color:#e6f2ea}
+.search-band label{display:flex;align-items:center;gap:8px;font-weight:600;margin-bottom:10px}
+.search-row{display:flex;gap:0;max-width:820px}
+.search-row input{flex:1;min-width:0;border:0;border-radius:10px 0 0 10px;padding:14px 16px;font:1rem "Be Vietnam Pro",sans-serif}
+.search-row .btn{border-radius:0 10px 10px 0;background:var(--cream);color:var(--pine)}
+.search-row .btn:hover{background:#fff}
+.search-band small{display:block;margin-top:8px;opacity:.8}
+.search-status{margin-top:10px;font-weight:500;color:var(--cream);min-height:1.4em}
+
+/* Sections */
+section.block{padding:80px 0}
+.alt{background:var(--cream-2)}
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:28px}
+.sec-head p{color:var(--muted);max-width:620px;margin:0}
+.eyebrow{display:inline-block;background:var(--pine-2);color:#fff;font-size:.8rem;font-weight:600;padding:5px 12px;border-radius:8px;margin-bottom:12px;letter-spacing:.02em}
+
+/* About */
+.about{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.about p.lead{font-size:1.1rem;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0}
+.stat{background:var(--cream);border-left:4px solid var(--leaf);border-radius:10px;padding:16px}
+.stat b{display:block;font-size:1.45rem;color:var(--pine);font-family:"Lora",serif}
+.stat span{font-size:.88rem;color:var(--muted)}
+.values{display:grid;grid-template-columns:1fr 1fr;gap:10px;list-style:none;padding:0;margin:0}
+.values li{display:flex;gap:10px;align-items:flex-start;font-size:.95rem}
+.values svg{color:var(--leaf);margin-top:3px}
+.about-img{border-radius:18px;overflow:hidden;box-shadow:var(--shadow-h);aspect-ratio:4/3}
+.about-img img{width:100%;height:100%;object-fit:cover}
+.note{font-size:.85rem;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:10px;padding:10px 14px;margin-top:16px}
+@media (max-width:900px){.about{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr 1fr}}
+@media (max-width:520px){.stats{grid-template-columns:1fr}.values{grid-template-columns:1fr}}
+
+/* Filters */
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:#fff;color:var(--pine);padding:7px 14px;border-radius:999px;font:500 .9rem "Be Vietnam Pro",sans-serif;cursor:pointer;transition:all .2s}
+.chip:hover{border-color:var(--leaf)}
+.chip[aria-pressed="true"]{background:var(--pine);color:#fff;border-color:var(--pine)}
+.count{font-size:.9rem;color:var(--muted);margin:-12px 0 18px}
+
+/* Cards */
+.grid{display:grid;gap:22px}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+@media (max-width:991px){.g4,.g3{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:767px){.g4,.g3,.g2{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:transform .25s,box-shadow .25s;text-align:left;border:0;padding:0;font:inherit;color:inherit}
+.card:hover,.card:focus-visible{transform:translateY(-4px);box-shadow:var(--shadow-h)}
+.card .thumb{overflow:hidden;height:200px}
+.card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .thumb img{transform:scale(1.06)}
+.card .body{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.badge{display:inline-block;font-size:.75rem;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--leaf-soft);color:var(--pine);margin-bottom:8px;align-self:flex-start}
+.card .loc{display:flex;align-items:center;gap:5px;font-size:.84rem;color:var(--muted);margin-bottom:6px}
+.card p{font-size:.92rem;color:var(--muted);flex:1;margin-bottom:12px}
+.more{font-weight:600;font-size:.9rem;color:var(--cta);display:flex;align-items:center;gap:6px}
+.empty{grid-column:1/-1;text-align:center;padding:36px;border:1.5px dashed var(--line);border-radius:var(--r);color:var(--muted);background:#fff}
+
+/* Festival card horizontal */
+.fest{flex-direction:row}
+.fest .thumb{height:auto;width:42%;flex:none;min-height:220px}
+.fest .meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.84rem;color:var(--muted);margin-bottom:8px}
+.fest .meta span{display:flex;gap:5px;align-items:center}
+.status{font-size:.74rem;font-weight:700;padding:3px 9px;border-radius:6px;margin-left:6px}
+.st-up{background:#fff1e6;color:#a84422}
+.st-on{background:#e3f6ea;color:#1d6b40}
+.st-all{background:#eef1f6;color:#3b4b66}
+@media (max-width:560px){.fest{flex-direction:column}.fest .thumb{width:100%;min-height:190px}}
+
+/* News */
+.news .tag{font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:6px;align-self:flex-start;margin-bottom:10px}
+.t-event{background:#fff1e6;color:#a84422}
+.t-traffic{background:#e8eefc;color:#2c4aa0}
+.t-research{background:#e3f6ea;color:#1d6b40}
+.news .foot{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin-top:auto}
+
+/* Contact */
+.contact{display:grid;grid-template-columns:1fr 1.4fr;gap:40px}
+.info-list{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:14px}
+.info-list li{display:flex;gap:12px;align-items:flex-start}
+.info-list .ib{width:40px;height:40px;border-radius:10px;background:var(--leaf-soft);color:var(--pine);display:grid;place-items:center;flex:none}
+.panel{background:#fff;border-radius:18px;box-shadow:var(--shadow);padding:28px}
+.tabs{display:flex;gap:6px;background:var(--cream-2);padding:5px;border-radius:12px;margin-bottom:20px}
+.tabs button{flex:1;border:0;background:transparent;padding:10px;border-radius:9px;font:600 .92rem "Be Vietnam Pro",sans-serif;color:var(--muted);cursor:pointer}
+.tabs button[aria-selected="true"]{background:#fff;color:var(--pine);box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:600;font-size:.9rem;margin-bottom:6px}
+.req{color:var(--cta)}
+.field input,.field select,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:11px 13px;font:1rem "Be Vietnam Pro",sans-serif;background:#fff;color:var(--ink)}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--leaf);outline:none;box-shadow:0 0 0 3px rgba(64,145,108,.18)}
+.field .err{display:none;color:#b42318;font-size:.83rem;margin-top:5px}
+.field.invalid input,.field.invalid select,.field.invalid textarea{border-color:#d92d20}
+.field.invalid .err{display:block}
+.stars{display:flex;gap:4px;flex-direction:row-reverse;justify-content:flex-end}
+.stars input{position:absolute;opacity:0;width:1px;height:1px}
+.stars label{font-size:1.7rem;color:#d4d8d2;cursor:pointer;margin:0;line-height:1}
+.stars input:checked~label,.stars label:hover,.stars label:hover~label{color:#f4a261}
+.stars input:focus-visible+label{outline:3px solid #f4a261;border-radius:4px}
+.alert{display:none;padding:12px 14px;border-radius:10px;margin-top:14px;font-weight:500}
+.alert.show{display:block}
+.alert.ok{background:#e3f6ea;color:#1d6b40}
+.alert.bad{background:#fdecea;color:#b42318}
+.hint{font-size:.82rem;color:var(--muted);margin-top:10px}
+@media (max-width:900px){.contact{grid-template-columns:1fr}}
+@media (max-width:520px){.row2{grid-template-columns:1fr}.panel{padding:20px}}
+
+/* Modal */
+.modal{position:fixed;inset:0;z-index:300;display:none;align-items:flex-start;justify-content:center;background:rgba(12,28,20,.6);padding:40px 16px;overflow-y:auto}
+.modal.open{display:flex}
+.dialog{background:#fff;border-radius:18px;width:100%;max-width:980px;box-shadow:0 30px 60px rgba(0,0,0,.3);position:relative;animation:pop .22s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.close{position:absolute;right:12px;top:12px;z-index:2;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.92);cursor:pointer;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.d-cover{height:300px;border-radius:18px 18px 0 0;overflow:hidden}
+.d-cover img{width:100%;height:100%;object-fit:cover}
+.d-body{padding:26px 30px 30px}
+.crumb{font-size:.85rem;color:var(--muted);margin-bottom:10px}
+.crumb a{color:var(--muted)}
+.d-grid{display:grid;grid-template-columns:2fr 1fr;gap:28px}
+.d-grid h4{font-size:1rem;color:var(--pine);margin:18px 0 8px}
+.d-grid ul.hl{padding-left:20px;margin:0}
+.d-grid ul.hl li{margin-bottom:5px}
+.side{background:var(--cream-2);border-radius:14px;padding:18px}
+.side dl{margin:0}
+.side dt{font-size:.8rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.side dd{margin:2px 0 12px;font-weight:500}
+.rel{display:grid;gap:10px;margin-top:6px}
+.rel button{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px;cursor:pointer;text-align:left;font:500 .88rem "Be Vietnam Pro",sans-serif;color:var(--ink)}
+.rel button:hover{border-color:var(--leaf)}
+.rel img{width:54px;height:40px;border-radius:7px;object-fit:cover}
+.d-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+@media (max-width:767px){.d-grid{grid-template-columns:1fr}.d-cover{height:200px}.d-body{padding:20px}}
+
+/* Saved */
+.saved-bar{display:none;background:var(--leaf-soft);border-radius:12px;padding:12px 16px;margin-bottom:22px;font-size:.92rem;align-items:center;gap:10px;flex-wrap:wrap}
+.saved-bar.show{display:flex}
+.saved-bar button{border:0;background:#fff;border-radius:999px;padding:4px 12px;font:500 .85rem "Be Vietnam Pro",sans-serif;cursor:pointer;color:var(--pine)}
+
+/* CTA band */
+.cta-band{background:linear-gradient(120deg,var(--pine),var(--pine-2));color:#fff;border-radius:22px;padding:44px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.cta-band h2{color:#fff;margin:0 0 6px}
+.cta-band p{margin:0;opacity:.9}
+
+/* Footer */
+footer{background:#10291f;color:#bcd3c5;padding:56px 0 24px;font-size:.92rem}
+.f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
+footer h3{color:#fff;font-family:"Be Vietnam Pro",sans-serif;font-size:1rem}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+footer a{color:#bcd3c5;text-decoration:none}
+footer a:hover{color:#fff}
+.copy{border-top:1px solid rgba(255,255,255,.1);margin-top:36px;padding-top:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:.84rem}
+@media (max-width:767px){.f-grid{grid-template-columns:1fr}}
+
+.toTop{position:fixed;right:18px;bottom:18px;z-index:90;width:46px;height:46px;border-radius:50%;border:0;background:var(--cta);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 16px rgba(0,0,0,.2);opacity:0;pointer-events:none;transition:opacity .25s}
+.toTop.show{opacity:1;pointer-events:auto}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--pine);color:#fff;padding:12px 20px;border-radius:12px;z-index:400;opacity:0;transition:all .3s;pointer-events:none;font-weight:500}
+.toast.show{opacity:1;transform:translateX(-50%)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Bỏ qua đến nội dung chính</a>
+
+<!-- ============ ICON SPRITE ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-tree" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 6.5 9H9l-4 5.5h3.5L4 20h7v2h2v-2h7l-4.5-5.5H19L15 9h2.5z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M11 4a7 7 0 1 1 0 14 7 7 0 0 1 0-14zm9 16-4-4"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m5 15 7-7 7 7"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="m5 12 5 5 9-10"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 6h18v12H3zm0 0 9 7 9-7"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18zm0 4v5l3 2"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
+</svg>
+
+<header>
+  <nav class="container nav" aria-label="Điều hướng chính">
+    <a class="brand" href="#trang-chu"><svg aria-hidden="true" style="color:#fefae0"><use href="#i-tree"/></svg><span>LÂM ĐỒNG TRAVEL</span></a>
+    <button class="toggler" id="navToggle" aria-controls="mainNav" aria-expanded="false" aria-label="Mở menu điều hướng"><svg class="ico" style="width:24px;height:24px"><use href="#i-menu"/></svg></button>
+    <ul class="nav-links" id="mainNav">
+      <li><a href="#trang-chu" class="active">Trang chủ</a></li>
+      <li><a href="#gioi-thieu">Giới thiệu</a></li>
+      <li><a href="#diem-den">Điểm đến</a></li>
+      <li><a href="#van-hoa-le-hoi">Văn hóa &amp; Lễ hội</a></li>
+      <li><a href="#am-thuc">Ẩm thực</a></li>
+      <li><a href="#tin-tuc">Tin tức / Sự kiện</a></li>
+      <li><a href="#lien-he">Liên hệ &amp; Góp ý</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="hero" id="trang-chu" aria-roledescription="carousel" aria-label="Hình ảnh nổi bật Lâm Đồng">
+    <div class="slides" id="slides" tabindex="0">
+      <div class="slide" aria-roledescription="slide" aria-label="1 trên 3">
+        <img class="bg" src="image/banner/doi che.jpg" alt="Đồi chè xanh trải dài trên cao nguyên Bảo Lộc">
+        <div class="cap">
+          <span class="kicker">Cao nguyên Bảo Lộc</span>
+          <h1>Hương Trà Bảo Lộc &amp; Thiên Nhiên Hùng Vĩ</h1>
+          <p>Trải nghiệm không khí trong lành và những đồi chè xanh ngát</p>
+          <a href="#diem-den" class="btn btn-cta btn-lg">Khám phá ngay <svg class="ico"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+      <div class="slide" aria-roledescription="slide" aria-label="2 trên 3">
+        <img class="bg" src="image/banner/hoa.webp" alt="Đồi hoa rực rỡ giữa rừng thông Đà Lạt">
+        <div class="cap">
+          <span class="kicker">Thành phố ngàn hoa</span>
+          <h2 class="h1">Đà Lạt – Mùa Hoa Quanh Năm</h2>
+          <p>Rừng thông, sương sớm và sắc hoa làm nên chất riêng của phố núi</p>
+          <a href="#van-hoa-le-hoi" class="btn btn-cta btn-lg">Xem lễ hội <svg class="ico"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+      <div class="slide" aria-roledescription="slide" aria-label="3 trên 3">
+        <img class="bg" src="image/banner/Lang biang.jpg" alt="Dãy núi Langbiang trong sương sớm">
+        <div class="cap">
+          <span class="kicker">Khu dự trữ sinh quyển Langbiang</span>
+          <h2 class="h1">Chinh Phục Đại Ngàn Langbiang</h2>
+          <p>Leo núi, ngắm mây và tìm hiểu văn hóa của cộng đồng K'Ho</p>
+          <a href="#diem-den" class="btn btn-cta btn-lg">Lên lịch trình <svg class="ico"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <button class="hero-ctrl prev" id="prevSlide" aria-label="Ảnh trước"><svg class="ico" style="width:22px;height:22px"><use href="#i-left"/></svg></button>
+    <button class="hero-ctrl next" id="nextSlide" aria-label="Ảnh tiếp theo"><svg class="ico" style="width:22px;height:22px"><use href="#i-right"/></svg></button>
+    <div class="dots" id="dots"></div>
+  </section>
+
+  <!-- SEARCH -->
+  <div class="search-band">
+    <div class="container">
+      <form id="searchForm" role="search">
+        <label for="globalSearchInput"><svg class="ico"><use href="#i-search"/></svg>Tìm kiếm nhanh điểm đến, món ăn, lễ hội (hỗ trợ gõ không dấu):</label>
+        <div class="search-row">
+          <input id="globalSearchInput" type="search" placeholder="Ví dụ: ho xuan huong, banh can, festival hoa..." autocomplete="off">
+          <button type="button" class="btn" id="clearSearch">Xóa</button>
+        </div>
+        <small>Nhập từ khóa để lọc trực tiếp nội dung bên dưới. Nhấn Enter để chuyển đến kết quả.</small>
+        <div class="search-status" id="searchStatus" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="block" id="gioi-thieu">
+    <div class="container about">
+      <div>
+        <span class="eyebrow">Tổng quan địa phương</span>
+        <h2>Về Vùng Đất Lâm Đồnga</h2>
+        <p class="lead">Lâm Đồng nổi tiếng với khí hậu ôn hòa, cảnh quan cao nguyên thơ mộng, nền nông nghiệp công nghệ cao và đời sống văn hóa đa dạng của các dân tộc như K'Ho, Mạ, Chu Ru.</p>
+        <div class="stats">
+          <div class="stat"><b>~1.500m</b><span>Độ cao trung bình cao nguyên Lâm Viên</span></div>
+          <div class="stat"><b>15–24°C</b><span>Nhiệt độ dễ chịu quanh năm ở Đà Lạt</span></div>
+          <div class="stat"><b>2.167m</b><span>Đỉnh Langbiang – "nóc nhà" Đà Lạt</span></div>
+        </div>
+        <ul class="values">
+          <li><svg class="ico"><use href="#i-check"/></svg>Thiên nhiên cao nguyên, rừng thông, hồ và thác</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Nông nghiệp: chè, cà phê, rau và hoa</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Văn hóa cộng đồng và cồng chiêng Tây Nguyên</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Định hướng du lịch xanh, bền vững</li>
+        </ul>
+        <p class="note">Từ ngày 01/7/2025, tỉnh Lâm Đồng mới được hợp nhất từ Lâm Đồng, Đắk Nông và Bình Thuận. Sau sáp nhập tỉnh Lâm Đồng là tỉnh có diện tích lớn nhất Việt Nam với diện tích khoảng 24.233,07 km². Website tập trung giới thiệu khu vực cao nguyên Đà Lạt – Bảo Lộc – Lạc Dương.</p>
+      </div>
+      <div class="about-img"><img src="image/gioi thieu/gioi thieu.jpg" alt="Toàn cảnh cao nguyên Lâm Đồng"></div>
+    </div>
+  </section>
+
+  <!-- DESTINATIONS -->
+  <section class="block alt" id="diem-den">
+    <div class="container">
+      <div class="sec-head">
+        <div><span class="eyebrow">Điểm đến</span><h2>Điểm Đến Nổi Bật</h2><p>Chọn nhóm điểm đến phù hợp với sở thích. Bấm vào từng thẻ để xem chi tiết.</p></div>
+        <div class="filters" role="group" aria-label="Lọc điểm đến" data-filter="destination">
+          <button class="chip" aria-pressed="true" data-val="all">Tất cả</button>
+          <button class="chip" aria-pressed="false" data-val="Thiên nhiên">Thiên nhiên</button>
+          <button class="chip" aria-pressed="false" data-val="Kiến trúc">Kiến trúc</button>
+          <button class="chip" aria-pressed="false" data-val="Sinh thái">Sinh thái</button>
+          <button class="chip" aria-pressed="false" data-val="Trải nghiệm">Trải nghiệm</button>
+        </div>
+      </div>
+      <div class="saved-bar" id="savedBar" aria-live="polite"></div>
+      <p class="count" id="destCount"></p>
+      <div class="grid g4" id="destinationsContainer"></div>
+    </div>
+  </section>
+
+  <!-- CULTURE & FESTIVAL -->
+  <section class="block" id="van-hoa-le-hoi">
+    <div class="container">
+      <div class="sec-head">
+        <div><span class="eyebrow">Văn hóa &amp; Lễ hội</span><h2>Bản Sắc Cao Nguyên</h2><p>Lễ hội theo mùa, không gian văn hóa cộng đồng và nghề truyền thống. Lịch sự kiện mang tính tham khảo – vui lòng theo dõi thông báo chính thức.</p></div>
+        <div class="filters" role="group" aria-label="Lọc văn hóa lễ hội" data-filter="festival">
+          <button class="chip" aria-pressed="true" data-val="all">Tất cả</button>
+          <button class="chip" aria-pressed="false" data-val="Lễ hội">Lễ hội</button>
+          <button class="chip" aria-pressed="false" data-val="Văn hóa">Văn hóa</button>
+        </div>
+      </div>
+      <p class="count" id="festCount"></p>
+      <div class="grid g2" id="festivalsContainer"></div>
+    </div>
+  </section>
+
+  <!-- FOOD -->
+  <section class="block alt" id="am-thuc">
+    <div class="container">
+      <div class="sec-head">
+        <div><span class="eyebrow">Ẩm thực</span><h2>Hương Vị Phố Núi</h2><p>Món ngon, thức uống và đặc sản làm quà. Thông tin giá không hiển thị khi chưa được kiểm chứng.</p></div>
+        <div class="filters" role="group" aria-label="Lọc ẩm thực" data-filter="food">
+          <button class="chip" aria-pressed="true" data-val="all">Tất cả</button>
+          <button class="chip" aria-pressed="false" data-val="Món chính">Món chính</button>
+          <button class="chip" aria-pressed="false" data-val="Món nhẹ">Món nhẹ</button>
+          <button class="chip" aria-pressed="false" data-val="Đồ uống">Đồ uống</button>
+          <button class="chip" aria-pressed="false" data-val="Đặc sản làm quà">Quà</button>
+        </div>
+      </div>
+      <p class="count" id="foodCount"></p>
+      <div class="grid g4" id="foodContainer"></div>
+    </div>
+  </section>
+
+  <!-- NEWS -->
+  <section class="block" id="tin-tuc">
+    <div class="container">
+      <div class="sec-head">
+        <div><span class="eyebrow">Tin tức / Sự kiện</span><h2>Cập Nhật Du Lịch Lâm Đồng</h2><p>Ba nhóm chủ đề: sự kiện du lịch, giao thông, nghiên cứu và bảo tồn.</p></div>
+      </div>
+      <div class="grid g3" id="newsContainer"></div>
+      <p class="note">Các thẻ tin hiện là nội dung minh họa ở mức mô phỏng. Khi vận hành thật, mỗi tin cần dẫn nguồn chính thức và ngày cập nhật.</p>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="block" style="padding-top:0">
+    <div class="container">
+      <div class="cta-band">
+        <div><h2>Sẵn sàng cho chuyến đi Lâm Đồng?</h2><p>Lưu những điểm đến yêu thích và gửi góp ý để chúng tôi hoàn thiện nội dung.</p></div>
+        <a href="#lien-he" class="btn btn-cta btn-lg">Gửi góp ý <svg class="ico"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="block alt" id="lien-he">
+    <div class="container contact">
+      <div>
+        <span class="eyebrow">Liên hệ &amp; Góp ý</span>
+        <h2>Kết Nối Với Chúng Tôi</h2>
+        <p style="color:var(--muted)">Mọi câu hỏi về điểm đến, lễ hội hoặc góp ý nội dung đều được ghi nhận. Chúng tôi chỉ hỏi những thông tin cần thiết cho việc phản hồi.</p>
+        <ul class="info-list">
+          <li><span class="ib"><svg class="ico"><use href="#i-pin"/></svg></span><div><b>Địa chỉ</b><br>Phường Xuân Hương – Đà Lạt, tỉnh Lâm Đồng</div></li>
+          <li><span class="ib"><svg class="ico"><use href="#i-mail"/></svg></span><div><b>Email</b><br>lienhe@lamdongtravel.vn <small>(minh họa)</small></div></li>
+          <li><span class="ib"><svg class="ico"><use href="#i-clock"/></svg></span><div><b>Thời gian phản hồi</b><br>Trong vòng 1–2 ngày làm việc</div></li>
+        </ul>
+      </div>
+      <div class="panel">
+        <div class="tabs" role="tablist" aria-label="Chọn biểu mẫu">
+          <button role="tab" id="tab-contact" aria-controls="pane-contact" aria-selected="true">Liên hệ</button>
+          <button role="tab" id="tab-feedback" aria-controls="pane-feedback" aria-selected="false" tabindex="-1">Góp ý &amp; đánh giá</button>
+        </div>
+
+        <form id="contactForm" role="tabpanel" aria-labelledby="tab-contact" novalidate>
+          <div class="row2">
+            <div class="field"><label for="contactName">Họ và tên <span class="req">*</span></label><input id="contactName" required autocomplete="name"><div class="err">Vui lòng nhập họ và tên.</div></div>
+            <div class="field"><label for="contactEmail">Email <span class="req">*</span></label><input id="contactEmail" type="email" required autocomplete="email"><div class="err">Vui lòng nhập địa chỉ email hợp lệ.</div></div>
+          </div>
+          <div class="field"><label for="contactSubject">Chủ đề <span class="req">*</span></label>
+            <select id="contactSubject" required><option value="">-- Chọn chủ đề --</option><option>Hỏi thông tin điểm đến</option><option>Lễ hội &amp; sự kiện</option><option>Hợp tác quảng bá</option><option>Khác</option></select>
+            <div class="err">Vui lòng chọn chủ đề.</div></div>
+          <div class="field"><label for="contactMessage">Nội dung <span class="req">*</span></label><textarea id="contactMessage" rows="4" minlength="10" required></textarea><div class="err">Vui lòng nhập nội dung ít nhất 10 ký tự.</div></div>
+          <button type="submit" class="btn btn-cta btn-lg">Gửi liên hệ <svg class="ico"><use href="#i-arrow"/></svg></button>
+          <div class="alert" id="contactAlert" role="status"></div>
+        </form>
+
+        <form id="feedbackForm" role="tabpanel" aria-labelledby="tab-feedback" novalidate hidden>
+          <div class="field"><span style="display:block;font-weight:600;font-size:.9rem;margin-bottom:6px" id="rateLbl">Mức đánh giá <span class="req">*</span></span>
+            <div class="stars" role="radiogroup" aria-labelledby="rateLbl">
+              <input type="radio" name="rate" id="r5" value="5"><label for="r5" title="5 sao">★<span class="sr-only">5 sao</span></label>
+              <input type="radio" name="rate" id="r4" value="4"><label for="r4" title="4 sao">★<span class="sr-only">4 sao</span></label>
+              <input type="radio" name="rate" id="r3" value="3"><label for="r3" title="3 sao">★<span class="sr-only">3 sao</span></label>
+              <input type="radio" name="rate" id="r2" value="2"><label for="r2" title="2 sao">★<span class="sr-only">2 sao</span></label>
+              <input type="radio" name="rate" id="r1" value="1"><label for="r1" title="1 sao">★<span class="sr-only">1 sao</span></label>
+            </div>
+            <div class="err" id="rateErr">Vui lòng chọn mức đánh giá.</div>
+          </div>
+          <div class="row2">
+            <div class="field"><label for="fbGroup">Nhóm nội dung <span class="req">*</span></label>
+              <select id="fbGroup" required><option value="">-- Chọn --</option><option>Điểm đến</option><option>Văn hóa &amp; Lễ hội</option><option>Ẩm thực</option><option>Tin tức</option><option>Giao diện website</option></select>
+              <div class="err">Vui lòng chọn nhóm nội dung.</div></div>
+            <div class="field"><label for="fbEmail">Email (không bắt buộc)</label><input id="fbEmail" type="email" autocomplete="email"><div class="err">Email chưa đúng định dạng.</div></div>
+          </div>
+          <div class="field"><label for="fbMessage">Góp ý của bạn <span class="req">*</span></label><textarea id="fbMessage" rows="4" minlength="10" required></textarea><div class="err">Vui lòng nhập góp ý ít nhất 10 ký tự.</div></div>
+          <button type="submit" class="btn btn-cta btn-lg">Gửi góp ý <svg class="ico"><use href="#i-arrow"/></svg></button>
+          <div class="alert" id="feedbackAlert" role="status"></div>
+        </form>
+        <p class="hint">Biểu mẫu kiểm tra dữ liệu trên trình duyệt ở mức mô phỏng; dữ liệu chưa được gửi lên máy chủ.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="f-grid">
+      <div>
+        <a class="brand" href="#trang-chu" style="margin-bottom:12px"><svg aria-hidden="true" style="color:#fefae0"><use href="#i-tree"/></svg><span>LÂM ĐỒNG TRAVEL</span></a>
+        <p>Cổng thông tin giới thiệu du lịch, văn hóa và lễ hội tỉnh Lâm Đồng – đồ án môn Thiết kế Web (COMP1802), Khoa CNTT, Trường ĐH Sư phạm TP.HCM.</p>
+      </div>
+      <div>
+        <h3>Liên kết nhanh</h3>
+        <ul><li><a href="#diem-den">Điểm đến</a></li><li><a href="#van-hoa-le-hoi">Văn hóa &amp; Lễ hội</a></li><li><a href="#am-thuc">Ẩm thực</a></li><li><a href="#tin-tuc">Tin tức / Sự kiện</a></li><li><a href="#lien-he">Liên hệ &amp; Góp ý</a></li></ul>
+      </div>
+      <div>
+        <h3>Nhóm thực hiện</h3>
+        <ul><li>Nguyễn Đức Nhiệm</li><li>Tạ Quang Tú Anh</li><li>Lê Hoàng Nhật</li><li>Đinh Gia Huy</li><li>Liêu Nguyễn Trung Kiên</li></ul>
+        <p style="margin-top:10px">GVHD: Lương Trần Hy Hiến</p>
+      </div>
+    </div>
+    <div class="copy"><span>© 2026 Lâm Đồng Travel · TP. Đà Lạt</span><span>Cổng thông tin du lịch Lâm Đồng · Nội dung mang tính tham khảo</span></div>
+  </div>
+</footer>
+
+<button class="toTop" id="toTop" aria-label="Lên đầu trang"><svg class="ico" style="width:22px;height:22px"><use href="#i-up"/></svg></button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- DETAIL MODAL -->
+<div class="modal" id="detailModal" aria-hidden="true">
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+    <button class="close" data-close aria-label="Đóng"><svg class="ico"><use href="#i-x"/></svg></button>
+    <div class="d-cover"><img id="dImg" alt=""></div>
+    <div class="d-body">
+      <div class="crumb"><a href="#" data-close id="dCrumbSec">Danh sách</a> / <span id="dCrumb"></span></div>
+      <span class="badge" id="dBadge"></span>
+      <h2 id="dTitle" style="margin-bottom:.4em"></h2>
+      <div class="d-grid">
+        <div>
+          <p id="dDesc"></p>
+          <h4>Điểm nổi bật</h4>
+          <ul class="hl" id="dHl"></ul>
+          <h4 id="dTipHead">Lưu ý</h4>
+          <p id="dTip" style="color:var(--muted)"></p>
+        </div>
+        <aside class="side">
+          <dl id="dInfo"></dl>
+          <h4 style="margin-top:4px">Khám phá liên quan</h4>
+          <div class="rel" id="dRel"></div>
+        </aside>
+      </div>
+      <div class="d-actions">
+        <button class="btn btn-ghost" data-close><svg class="ico"><use href="#i-left"/></svg>Quay lại danh sách</button>
+        <button class="btn btn-pine" id="dSave"><svg class="ico"><use href="#i-heart"/></svg><span>Lưu địa điểm</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   1. DỮ LIỆU (siteData & newsData) – Đã gắn đường dẫn ảnh thật
+   ========================================================= */
+const siteData=[
+  // ĐIỂM ĐẾN (image/diem den/)
+  {id:"ho-xuan-huong",section:"destination",category:"Thiên nhiên",title:"Hồ Xuân Hương",location:"Trung tâm Đà Lạt",image:"image/diem den/ho xuan huong.JPG",
+   shortDesc:"Hồ nước giữa lòng phố núi, nơi dạo bộ, đạp xe và ngắm bình minh quen thuộc của du khách.",
+   desc:"Hồ Xuân Hương là hồ nhân tạo hình thành từ đầu thế kỷ XX, nằm ngay trung tâm Đà Lạt và được xem là 'trái tim' của thành phố. Con đường ven hồ rợp bóng thông, liễu và hoa, kết nối nhiều điểm như chợ Đà Lạt, quảng trường Lâm Viên và đồi Cù.",
+   highlights:["Dạo bộ hoặc đạp xe quanh hồ vào sáng sớm","Ngắm sương mù và mặt hồ lúc bình minh","Gần chợ Đà Lạt, quảng trường Lâm Viên"],
+   info:{"Khu vực":"Phường Xuân Hương – Đà Lạt","Thời điểm đẹp":"Sáng sớm và chiều tối","Phù hợp":"Gia đình, đi bộ, chụp ảnh"},
+   tip:"Mang áo khoác mỏng khi đi sớm; giữ vệ sinh chung, không xả rác xuống hồ."},
+
+  {id:"ga-da-lat",section:"destination",category:"Kiến trúc",title:"Ga Đà Lạt Cổ",location:"Đà Lạt",image:"image/diem den/ga da lat.JPG",
+   shortDesc:"Nhà ga xây dựng thập niên 1930 với ba mái nhọn đặc trưng, gợi hình dáng núi Langbiang.",
+   desc:"Ga Đà Lạt được xây dựng trong khoảng 1932–1938, mang phong cách kiến trúc Art Deco kết hợp mái nhọn gợi hình ba đỉnh núi Langbiang. Nhà ga hiện là điểm tham quan kiến trúc và có tuyến tàu du lịch ngắn đến khu vực Trại Mát.",
+   highlights:["Kiến trúc ba mái nhọn độc đáo","Toa tàu cổ để chụp ảnh","Tàu du lịch ngắn đến Trại Mát (lịch chạy theo thông báo của nhà ga)"],
+   info:{"Khu vực":"Đường Quang Trung – Đà Lạt","Loại hình":"Di tích kiến trúc","Phù hợp":"Chụp ảnh, tìm hiểu lịch sử"},
+   tip:"Kiểm tra giờ tàu và giá vé tại quầy ga trước khi đi."},
+
+  {id:"thac-dambri",section:"destination",category:"Sinh thái",title:"Thác Dambri Bảo Lộc",location:"Bảo Lộc",image:"image/diem den/thac dambri.jpg",
+   shortDesc:"Một trong những thác nước cao và hùng vĩ của vùng Tây Nguyên, giữa rừng nguyên sinh.",
+   desc:"Thác Dambri nằm cách trung tâm Bảo Lộc khoảng 18 km, nổi bật với dòng nước đổ từ độ cao khoảng 60 m giữa rừng xanh. Khu du lịch có đường bộ và thang máy xuống chân thác, phù hợp cho chuyến đi trong ngày.",
+   highlights:["Ngắm thác từ chân thác và các đài quan sát","Không khí rừng mát lành","Kết hợp tham quan đồi chè Bảo Lộc"],
+   info:{"Khu vực":"Bảo Lộc","Độ cao thác":"Khoảng 60 m","Thời điểm đẹp":"Mùa mưa nước nhiều, mùa khô đường đi thuận lợi"},
+   tip:"Đá gần chân thác trơn trượt; đi giày bám tốt và đi theo lối được hướng dẫn."},
+
+  {id:"langbiang",section:"destination",category:"Trải nghiệm",title:"Đỉnh Núi Langbiang",location:"Lạc Dương",image:"image/diem den/lang Biang2.webp",
+   shortDesc:"Đỉnh núi cao khoảng 2.167 m, điểm trekking và ngắm mây nổi tiếng gần Đà Lạt.",
+   desc:"Langbiang là ngọn núi gắn với truyền thuyết tình yêu của chàng Lang và nàng Biang người K'Ho. Đỉnh cao nhất khoảng 2.167 m. Du khách có thể đi xe jeep lên đỉnh Radar hoặc trekking qua rừng thông để ngắm toàn cảnh cao nguyên.",
+   highlights:["Trekking qua rừng thông","Ngắm biển mây và thung lũng Đà Lạt","Tìm hiểu văn hóa cộng đồng K'Ho dưới chân núi"],
+   info:{"Khu vực":"Lạc Dương – cách Đà Lạt khoảng 12 km","Độ cao":"Khoảng 2.167 m","Phù hợp":"Leo núi, khám phá"},
+   tip:"Thời tiết trên đỉnh đổi nhanh; nên đi cùng hướng dẫn viên khi trekking đường dài."},
+
+  {id:"doi-che-cau-dat",section:"destination",category:"Trải nghiệm",title:"Đồi Chè Cầu Đất",location:"Xuân Trường – Đà Lạt",image:"image/diem den/doi che cau dat.jpg",
+   shortDesc:"Những luống chè xanh trải dài, đẹp nhất vào sáng sớm khi sương còn phủ đồi.",
+   desc:"Vùng chè Cầu Đất có lịch sử trồng chè từ thời Pháp, nằm ở độ cao khoảng 1.600 m. Du khách có thể dạo trong đồi chè, tìm hiểu quy trình chế biến và thưởng trà ngay tại vùng nguyên liệu.",
+   highlights:["Săn mây và ngắm bình minh trên đồi chè","Tìm hiểu quy trình làm trà","Thưởng trà tại chỗ"],
+   info:{"Khu vực":"Xuân Trường – Đà Lạt","Thời điểm đẹp":"5–7 giờ sáng","Phù hợp":"Chụp ảnh, trải nghiệm nông nghiệp"},
+   tip:"Đi theo lối đi có sẵn, không hái chè hoặc giẫm lên luống."},
+
+  {id:"dinh-bao-dai",section:"destination",category:"Kiến trúc",title:"Dinh Bảo Đại",location:"Đà Lạt",image:"image/diem den/dinh-bao-dai-9.webp",
+   shortDesc:"Dinh thự giữa đồi thông, lưu giữ nội thất và câu chuyện về vị vua cuối cùng triều Nguyễn.",
+   desc:"Dinh Bảo Đại (Dinh III) được xây dựng vào thập niên 1930, là nơi nghỉ của vua Bảo Đại khi lên Đà Lạt. Công trình mang dáng dấp kiến trúc phương Tây giản dị, nằm giữa rừng thông yên tĩnh.",
+   highlights:["Không gian nội thất xưa","Khuôn viên vườn hoa và rừng thông","Tìm hiểu lịch sử thời kỳ cận đại"],
+   info:{"Khu vực":"Phường 4 cũ – Đà Lạt","Loại hình":"Di tích lịch sử – kiến trúc","Phù hợp":"Tham quan, học tập"},
+   tip:"Giữ trật tự và tuân theo quy định chụp ảnh trong khu trưng bày."},
+
+  {id:"ho-tuyen-lam",section:"destination",category:"Sinh thái",title:"Hồ Tuyền Lâm",location:"Đà Lạt",image:"image/diem den/ho tuyen lam.jpg",
+   shortDesc:"Hồ rộng giữa rừng thông, thích hợp chèo thuyền kayak, cắm trại và nghỉ dưỡng.",
+   desc:"Hồ Tuyền Lâm nằm ở phía nam Đà Lạt, được bao quanh bởi rừng thông và đồi núi. Khu vực có nhiều hoạt động ngoài trời và gần Thiền viện Trúc Lâm.",
+   highlights:["Chèo kayak, đi thuyền trên hồ","Cắm trại, picnic ven rừng","Kết hợp tham quan Thiền viện Trúc Lâm"],
+   info:{"Khu vực":"Phía nam Đà Lạt","Phù hợp":"Nhóm bạn, gia đình, dã ngoại","Thời điểm đẹp":"Mùa khô (khoảng tháng 11–4)"},
+   tip:"Mặc áo phao khi chèo thuyền; mang rác ra khỏi khu cắm trại."},
+
+  {id:"thac-datanla",section:"destination",category:"Thiên nhiên",title:"Thác Datanla",location:"Đèo Prenn – Đà Lạt",image:"image/diem den/thac datanla.jpg",
+   shortDesc:"Thác nước giữa rừng gần đèo Prenn, nổi tiếng với máng trượt xuyên rừng.",
+   desc:"Thác Datanla nằm gần đèo Prenn, cách trung tâm Đà Lạt không xa. Khu du lịch có hệ thống máng trượt xuyên rừng và nhiều hoạt động mạo hiểm cho người thích vận động.",
+   highlights:["Máng trượt xuyên rừng","Các hoạt động mạo hiểm (theo dịch vụ khu du lịch)","Dễ đi trong nửa ngày"],
+   info:{"Khu vực":"Gần đèo Prenn – Đà Lạt","Phù hợp":"Thanh niên, gia đình có trẻ lớn","Thời gian":"Nửa ngày"},
+   tip:"Tuân thủ hướng dẫn an toàn của nhân viên khi tham gia trò chơi."},
+
+  // VĂN HÓA & LỄ HỘI (image/van hoa va le hoi/)
+  {id:"festival-hoa",section:"festival",category:"Lễ hội",title:"Festival Hoa Đà Lạt",location:"Đà Lạt",image:"image/van hoa va le hoi/Da Lat Flower Festival.JPG",time:"Thường vào tháng 12",status:"up",
+   shortDesc:"Sự kiện văn hóa – du lịch lớn của Đà Lạt với không gian hoa, diễu hành và chương trình nghệ thuật.",
+   desc:"Festival Hoa Đà Lạt được tổ chức lần đầu năm 2004 và thường diễn ra vào cuối năm theo chu kỳ khoảng hai năm. Sự kiện tôn vinh nghề trồng hoa, với các không gian trưng bày, diễu hành xe hoa, chương trình nghệ thuật và hoạt động cộng đồng.",
+   highlights:["Không gian trưng bày hoa quanh hồ Xuân Hương","Diễu hành xe hoa, lễ hội đường phố","Hội chợ nông sản, làng hoa"],
+   info:{"Thời gian":"Thường vào tháng 12 (theo thông báo chính thức)","Địa điểm":"Trung tâm Đà Lạt","Trạng thái":"Lịch mang tính tham khảo"},
+   tip:"Đặt chỗ lưu trú sớm vì dịp lễ hội rất đông; theo dõi lịch chính thức của tỉnh."},
+
+  {id:"cong-chieng",section:"festival",category:"Văn hóa",title:"Không Gian Văn Hóa Cồng Chiêng Tây Nguyên",location:"Lạc Dương, Đà Lạt và các buôn làng",image:"image/van hoa va le hoi/Bộ_cồng_chiêng.jpg",time:"Quanh năm (biểu diễn theo lịch)",status:"all",
+   shortDesc:"Di sản được UNESCO ghi danh, gắn với đời sống tâm linh và sinh hoạt cộng đồng các dân tộc Tây Nguyên.",
+   desc:"Không gian văn hóa Cồng chiêng Tây Nguyên được UNESCO công nhận là Kiệt tác truyền khẩu và phi vật thể của nhân loại năm 2005. Ở Lâm Đồng, cồng chiêng gắn với các nghi lễ và ngày hội của người K'Ho, Mạ, Chu Ru. Du khách có thể thưởng thức trong các chương trình giao lưu văn hóa.",
+   highlights:["Bối cảnh: nghi lễ cộng đồng, mùa màng, vòng đời","Giá trị: di sản phi vật thể được UNESCO ghi danh","Hình thức: diễn tấu cồng chiêng, múa xoang, rượu cần"],
+   info:{"Thời gian":"Quanh năm, theo lịch biểu diễn","Địa điểm":"Khu vực Lạc Dương, Đà Lạt","Ghi danh":"UNESCO, 2005"},
+   tip:"Tôn trọng nghi lễ, hỏi ý kiến trước khi chụp ảnh người biểu diễn hoặc nghi thức."},
+
+  {id:"mai-anh-dao",section:"festival",category:"Lễ hội",title:"Mùa Hoa Mai Anh Đào",location:"Đà Lạt",image:"image/van hoa va le hoi/mua hoa mai anh dao.jpg",time:"Khoảng tháng 1–2",status:"up",
+   shortDesc:"Sắc hồng mai anh đào phủ phố núi dịp đầu năm, thường đi kèm các hoạt động văn hóa.",
+   desc:"Mai anh đào thường nở rộ vào khoảng tháng 1–2 hằng năm, nhuộm hồng nhiều tuyến đường và hồ ở Đà Lạt. Đây là thời điểm chụp ảnh được yêu thích và có thể kết hợp các hoạt động văn hóa, du lịch.",
+   highlights:["Hoa nở dọc hồ Xuân Hương và nhiều tuyến phố","Thời điểm chụp ảnh đẹp","Không khí đầu xuân phố núi"],
+   info:{"Thời gian":"Khoảng tháng 1–2 (tùy thời tiết)","Địa điểm":"Nhiều khu vực ở Đà Lạt","Trạng thái":"Theo mùa"},
+   tip:"Không bẻ cành hoặc rung cây để chụp ảnh."},
+
+  {id:"tho-cam",section:"festival",category:"Văn hóa",title:"Nghề Dệt Thổ Cẩm K'Ho",location:"Lạc Dương",image:"image/van hoa va le hoi/Nghề Dệt.jpg",time:"Quanh năm",status:"all",
+   shortDesc:"Nghề truyền thống của phụ nữ K'Ho với hoa văn mang ý nghĩa về thiên nhiên và đời sống.",
+   desc:"Dệt thổ cẩm là nghề thủ công truyền thống của người K'Ho ở khu vực Lạc Dương. Hoa văn trên vải phản ánh thiên nhiên, mùa màng và quan niệm của cộng đồng. Một số cơ sở cho phép du khách xem quy trình dệt và mua sản phẩm thủ công.",
+   highlights:["Xem khung dệt truyền thống","Tìm hiểu ý nghĩa hoa văn","Ủng hộ sản phẩm thủ công của cộng đồng"],
+   info:{"Thời gian":"Quanh năm","Địa điểm":"Khu vực Lạc Dương","Loại hình":"Nghề truyền thống"},
+   tip:"Ưu tiên mua trực tiếp từ người làm nghề để hỗ trợ cộng đồng."},
+
+  // ẨM THỰC (image/am thuc/)
+  {id:"lau-ga-la-e",section:"food",category:"Món chính",title:"Lẩu Gà Lá É",location:"Đà Lạt",image:"image/am thuc/Lẩu Gà Lá É.jpeg",
+   shortDesc:"Nồi lẩu nóng với vị thơm the của lá é, rất hợp với tiết trời se lạnh.",
+   desc:"Lẩu gà lá é là món quen thuộc khi đến Đà Lạt. Thịt gà ngọt, nước dùng thanh, lá é tạo vị cay nhẹ và mùi thơm đặc trưng, thường ăn kèm măng, nấm và chấm muối ớt xanh.",
+   highlights:["Hương vị: thơm the, cay nhẹ","Thành phần: gà, lá é, măng, nấm","Gợi ý: ăn vào buổi tối se lạnh"],
+   info:{"Nhóm":"Món chính","Phù hợp":"Nhóm 2–4 người"},tip:"Người dị ứng với một số loại rau thơm nên hỏi kỹ thành phần trước khi gọi món."},
+
+  {id:"banh-can",section:"food",category:"Món nhẹ",title:"Bánh Căn Đà Lạt",location:"Đà Lạt",image:"image/am thuc/banh can.jpg",
+   shortDesc:"Bánh nướng khuôn đất, giòn ngoài mềm trong, ăn kèm nước chấm và xíu mại.",
+   desc:"Bánh căn được nướng trong khuôn đất nung, có thể thêm trứng cút, tôm, mực hoặc thịt. Ở Đà Lạt, bánh căn thường ăn kèm chén xíu mại nóng và nước mắm pha.",
+   highlights:["Hương vị: giòn, béo nhẹ","Thành phần: bột gạo, trứng, hành lá","Gợi ý: ăn kèm xíu mại"],
+   info:{"Nhóm":"Món ăn nhẹ","Phù hợp":"Bữa sáng, ăn vặt"},tip:"Món có trứng và hải sản – lưu ý nếu bạn bị dị ứng."},
+
+  {id:"tra-bao-loc",section:"food",category:"Đồ uống",title:"Trà Oolong & Trà Bảo Lộc",location:"Bảo Lộc",image:"image/am thuc/Trà Oolong & Trà Bảo Lộc.jpg",
+   shortDesc:"Đặc sản của vùng chè Bảo Lộc – hương thơm dịu, hậu ngọt.",
+   desc:"Bảo Lộc được mệnh danh là thủ phủ chè của Lâm Đồng, với các dòng trà xanh, trà oolong và hồng trà. Thưởng trà tại vùng nguyên liệu là trải nghiệm đáng thử.",
+   highlights:["Hương vị: thơm dịu, hậu ngọt","Loại phổ biến: oolong, trà xanh, hồng trà","Gợi ý: thưởng trà tại đồi chè"],
+   info:{"Nhóm":"Đồ uống / quà tặng","Phù hợp":"Mua làm quà"},tip:"Trà chứa caffeine; hạn chế uống buổi tối nếu khó ngủ."},
+
+  {id:"hong-treo-gio",section:"food",category:"Đặc sản làm quà",title:"Hồng Treo Gió & Mứt",location:"Đà Lạt",image:"image/am thuc/Hồng Treo Gió & Mứt.jpg",
+   shortDesc:"Hồng sấy theo kiểu treo gió, dẻo ngọt tự nhiên – món quà đặc trưng phố núi.",
+   desc:"Hồng treo gió được làm bằng cách treo trái hồng đã gọt vỏ ở nơi thoáng gió cho đến khi dẻo và ngọt. Cùng các loại mứt như mứt dâu, mứt khoai lang, đây là quà tặng phổ biến của Đà Lạt.",
+   highlights:["Hương vị: dẻo, ngọt tự nhiên","Mùa hồng: khoảng tháng 9–12","Gợi ý: mua tại cơ sở rõ nguồn gốc"],
+   info:{"Nhóm":"Đặc sản làm quà","Bảo quản":"Nơi khô mát hoặc ngăn mát"},tip:"Chọn sản phẩm có nhãn mác, nguồn gốc rõ ràng."},
+
+  {id:"banh-trang-nuong",section:"food",category:"Món nhẹ",title:"Bánh Tráng Nướng",location:"Đà Lạt",image:"image/am thuc/Bánh Tráng Nướng.jpg",
+   shortDesc:"Bánh tráng nướng trên than hồng với trứng, hành, xúc xích – món ăn đêm quen thuộc.",
+   desc:"Bánh tráng nướng là món ăn vặt nổi tiếng của Đà Lạt. Bánh được nướng trên bếp than với trứng, hành lá, tép khô và nhiều loại topping, gấp đôi và ăn nóng.",
+   highlights:["Hương vị: giòn, thơm khói than","Thành phần: bánh tráng, trứng, hành","Gợi ý: ăn tối ở khu chợ đêm"],
+   info:{"Nhóm":"Món ăn nhẹ","Phù hợp":"Ăn vặt buổi tối"},tip:"Có trứng và tôm khô – lưu ý nếu dị ứng."},
+
+  {id:"sua-dau-nanh",section:"food",category:"Đồ uống",title:"Sữa Đậu Nành Nóng",location:"Đà Lạt",image:"image/am thuc/Sữa Đậu Nành Nóng.jpg",
+   shortDesc:"Ly sữa đậu nành nóng cùng bánh ngọt – thói quen buổi tối của người Đà Lạt.",
+   desc:"Sữa đậu nành nóng ăn kèm bánh bông lan, bánh bò hay bánh mì nướng là món quen thuộc vào buổi tối se lạnh ở Đà Lạt, đặc biệt quanh khu chợ đêm.",
+   highlights:["Hương vị: béo nhẹ, ấm","Gợi ý: kết hợp bánh ngọt","Thời điểm: buổi tối"],
+   info:{"Nhóm":"Đồ uống","Phù hợp":"Mọi lứa tuổi"},tip:"Người dị ứng đậu nành nên tránh."},
+
+  {id:"banh-mi-xiu-mai",section:"food",category:"Món chính",title:"Bánh Mì Xíu Mại",location:"Đà Lạt",image:"image/am thuc/Bánh Mì Xíu Mại.jpg",
+   shortDesc:"Bánh mì giòn chấm chén xíu mại sốt cà nóng hổi – bữa sáng kinh điển phố núi.",
+   desc:"Bánh mì xíu mại của Đà Lạt thường được phục vụ với chén xíu mại sốt cà chua và da heo, bánh mì nóng giòn để chấm hoặc kẹp.",
+   highlights:["Hương vị: đậm đà, ấm nóng","Thành phần: thịt heo, sốt cà","Gợi ý: ăn sáng"],
+   info:{"Nhóm":"Món chính","Phù hợp":"Bữa sáng"},tip:"Có gluten trong bánh mì."},
+
+  {id:"atiso",section:"food",category:"Đặc sản làm quà",title:"Trà Atiso Đà Lạt",location:"Đà Lạt",image:"image/am thuc/Trà Atiso Đà Lạt.webp",
+   shortDesc:"Atiso trồng trên cao nguyên, chế biến thành trà túi lọc, cao atiso làm quà.",
+   desc:"Atiso là cây trồng đặc trưng của Đà Lạt. Hoa, lá và thân được chế biến thành trà túi lọc, trà khô và cao atiso – món quà quen thuộc của du khách.",
+   highlights:["Hương vị: thanh, hơi đắng nhẹ","Dạng: trà túi lọc, cao, trà khô","Gợi ý: mua tại cơ sở uy tín"],
+   info:{"Nhóm":"Đặc sản làm quà","Bảo quản":"Nơi khô ráo"},tip:"Thông tin chỉ mang tính giới thiệu, không thay thế tư vấn y tế."}
+];
+
+// TIN TỨC / SỰ KIỆN (image/tin tuc va su kien/)
+const newsData=[
+  {tag:"Sự kiện du lịch",cls:"t-event",image:"image/tin tuc va su kien/Tuần lễ Vàng Du lịch Lâm Đồng.JPG",title:"Tuần lễ Vàng Du lịch Lâm Đồng",desc:"Chuỗi hoạt động kích cầu du lịch với nhiều chương trình văn hóa, ẩm thực và ưu đãi dịch vụ.",date:"Tin minh họa",src:"Nguồn: cần dẫn link chính thức"},
+  {tag:"Giao thông",cls:"t-traffic",image:"image/tin tuc va su kien/Nâng cấp đường đèo Prenn.jpg",title:"Nâng cấp đường đèo Prenn",desc:"Tuyến đèo cửa ngõ phía nam Đà Lạt được mở rộng, cải thiện an toàn và thời gian di chuyển.",date:"Tin minh họa",src:"Nguồn: cần dẫn link chính thức"},
+  {tag:"Nghiên cứu & bảo tồn",cls:"t-research",image:"image/tin tuc va su kien/Bảo tồn Khu dự trữ sinh quyển Langbiang.jpg",title:"Bảo tồn Khu dự trữ sinh quyển Langbiang",desc:"Khu dự trữ sinh quyển thế giới Langbiang (UNESCO công nhận năm 2015) tiếp tục các chương trình bảo tồn đa dạng sinh học.",date:"Tin minh họa",src:"Nguồn: cần dẫn link chính thức"}
+];
+
+/* =========================================================
+   2. HIỂN THỊ THẺ, TÌM KIẾM & LỌC
+   ========================================================= */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function normalizeVietnamese(str){return str.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").trim()}
+let currentSearchKeyword="";
+const filters={destination:"all",festival:"all",food:"all"};
+
+function cardHTML(item){
+  const pin=`<span class="loc"><svg class="ico"><use href="#i-pin"/></svg>${esc(item.location)}</span>`;
+  if(item.section==="festival"){
+    const st=item.status==="up"?'<span class="status st-up">Sắp diễn ra</span>':'<span class="status st-all">Quanh năm</span>';
+    return `<button class="card fest" data-id="${item.id}" aria-label="Xem chi tiết ${esc(item.title)}">
+      <div class="thumb"><img src="${item.image}" alt="${esc(item.title)}"></div>
+      <div class="body"><div><span class="badge">${esc(item.category)}</span>${st}</div>
+      <h3>${esc(item.title)}</h3>
+      <div class="meta"><span><svg class="ico"><use href="#i-cal"/></svg>${esc(item.time)}</span><span><svg class="ico"><use href="#i-pin"/></svg>${esc(item.location)}</span></div>
+      <p>${esc(item.shortDesc)}</p><span class="more">Xem chi tiết <svg class="ico"><use href="#i-arrow"/></svg></span></div></button>`;
+  }
+  return `<button class="card" data-id="${item.id}" aria-label="Xem chi tiết ${esc(item.title)}">
+    <div class="thumb"><img src="${item.image}" alt="${esc(item.title)}"></div>
+    <div class="body"><span class="badge">${esc(item.category)}</span><h3>${esc(item.title)}</h3>${pin}
+    <p>${esc(item.shortDesc)}</p><span class="more">Xem chi tiết <svg class="ico"><use href="#i-arrow"/></svg></span></div></button>`;
+}
+function renderCards(containerId,items){
+  const c=document.getElementById(containerId);
+  c.innerHTML=items.length?items.map(cardHTML).join(""):
+   `<div class="empty">Không tìm thấy nội dung phù hợp với điều kiện lọc hiện tại.<br><button class="btn btn-ghost" style="margin-top:12px" onclick="resetAll()">Xóa bộ lọc</button></div>`;
+}
+function renderAllSections(){
+  const q=normalizeVietnamese(currentSearchKeyword);
+  const bySearch=it=>!q||normalizeVietnamese(`${it.title} ${it.shortDesc} ${it.location} ${it.category}`).includes(q);
+  const pick=sec=>siteData.filter(it=>it.section===sec&&(filters[sec]==="all"||it.category===filters[sec])&&bySearch(it));
+  const d=pick("destination"),f=pick("festival"),fo=pick("food");
+  renderCards("destinationsContainer",d);renderCards("festivalsContainer",f);renderCards("foodContainer",fo);
+  $("#destCount").textContent=`Hiển thị ${d.length} điểm đến`;
+  $("#festCount").textContent=`Hiển thị ${f.length} nội dung`;
+  $("#foodCount").textContent=`Hiển thị ${fo.length} món`;
+  $("#searchStatus").textContent=q?`Tìm thấy ${d.length+f.length+fo.length} kết quả cho “${currentSearchKeyword.trim()}” (${d.length} điểm đến, ${f.length} văn hóa – lễ hội, ${fo.length} ẩm thực).`:"";
+}
+function resetAll(){currentSearchKeyword="";$("#globalSearchInput").value="";for(const k in filters)filters[k]="all";$$(".filters .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.val==="all"));renderAllSections()}
+window.resetAll=resetAll;
+
+$("#globalSearchInput").addEventListener("input",e=>{currentSearchKeyword=e.target.value;renderAllSections()});
+$("#clearSearch").addEventListener("click",()=>{currentSearchKeyword="";$("#globalSearchInput").value="";renderAllSections();$("#globalSearchInput").focus()});
+$("#searchForm").addEventListener("submit",e=>{e.preventDefault();
+  const first=["destinationsContainer","festivalsContainer","foodContainer"].map(id=>document.getElementById(id)).find(c=>c.querySelector(".card"));
+  (first||$("#diem-den")).closest("section").scrollIntoView({behavior:"smooth"});
+});
+$$(".filters").forEach(g=>g.addEventListener("click",e=>{
+  const b=e.target.closest(".chip");if(!b)return;
+  filters[g.dataset.filter]=b.dataset.val;
+  g.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  renderAllSections();
+}));
+document.addEventListener("click",e=>{const c=e.target.closest(".card[data-id]");if(c)openDetailModal(c.dataset.id,c)});
+
+/* News */
+$("#newsContainer").innerHTML=newsData.map(n=>`<article class="card news" tabindex="-1" style="cursor:default">
+  <div class="thumb"><img src="${n.image}" alt="${esc(n.title)}"></div>
+  <div class="body"><span class="tag ${n.cls}">${esc(n.tag)}</span><h3>${esc(n.title)}</h3><p>${esc(n.desc)}</p>
+  <div class="foot"><span>${esc(n.date)}</span><span>${esc(n.src)}</span></div></div></article>`).join("");
+
+/* =========================================================
+   3. MODAL CHI TIẾT – có bẫy focus, phím Esc
+   ========================================================= */
+let lastFocus=null;
+function openModal(m,opener){lastFocus=opener||document.activeElement;m.classList.add("open");m.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";setTimeout(()=>{(m.querySelector("[data-focus]")||m.querySelector(".close")).focus()},30)}
+function closeModal(m){m.classList.remove("open");m.setAttribute("aria-hidden","true");document.body.style.overflow="";if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+$$(".modal").forEach(m=>{
+  m.addEventListener("click",e=>{if(e.target===m||e.target.closest("[data-close]")){e.preventDefault();closeModal(m)}});
+  m.addEventListener("keydown",e=>{
+    if(e.key==="Escape")closeModal(m);
+    if(e.key==="Tab"){const f=[...m.querySelectorAll("button,a[href],input,select,textarea")].filter(x=>!x.closest("[hidden]")&&x.offsetParent!==null);
+      if(!f.length)return;const a=f[0],z=f[f.length-1];
+      if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}
+  });
+});
+
+const SEC_NAME={destination:["Điểm đến","#diem-den"],festival:["Văn hóa & Lễ hội","#van-hoa-le-hoi"],food:["Ẩm thực","#am-thuc"]};
+let saved=[];try{saved=JSON.parse(localStorage.getItem("ld_saved")||"[]")}catch(e){saved=[]}
+function persist(){try{localStorage.setItem("ld_saved",JSON.stringify(saved))}catch(e){}}
+let currentDetail=null;
+function openDetailModal(id,opener){
+  const it=siteData.find(x=>x.id===id);if(!it)return;currentDetail=it;
+  const m=$("#detailModal");
+  $("#dImg").src=it.image;$("#dImg").alt=it.title;
+  $("#dBadge").textContent=it.category;$("#dTitle").textContent=it.title;$("#dCrumb").textContent=it.title;
+  $("#dCrumbSec").textContent=SEC_NAME[it.section][0];
+  $("#dDesc").textContent=it.desc;
+  $("#dHl").innerHTML=it.highlights.map(h=>`<li>${esc(h)}</li>`).join("");
+  $("#dTipHead").textContent=it.section==="food"?"Lưu ý (dị ứng, nguồn gốc)":"Lưu ý khi tham quan";
+  $("#dTip").textContent=it.tip;
+  $("#dInfo").innerHTML=Object.entries(it.info).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
+  const rel=siteData.filter(x=>x.section===it.section&&x.id!==it.id).slice(0,3);
+  $("#dRel").innerHTML=rel.map(r=>`<button data-rel="${r.id}"><img src="${r.image}" alt="">${esc(r.title)}</button>`).join("");
+  $("#dRel").querySelectorAll("button").forEach(b=>b.onclick=()=>{openDetailModal(b.dataset.rel,lastFocus);m.querySelector(".dialog").scrollIntoView();m.scrollTop=0});
+  updateSaveBtn();
+  if(!m.classList.contains("open"))openModal(m,opener);
+}
+function updateSaveBtn(){const on=saved.includes(currentDetail.id);$("#dSave span").textContent=on?"Đã lưu ✓ (bỏ lưu)":"Lưu địa điểm";$("#dSave").setAttribute("aria-pressed",on)}
+$("#dSave").onclick=()=>{const id=currentDetail.id;saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];persist();updateSaveBtn();renderSaved();toast(saved.includes(id)?`Đã lưu “${currentDetail.title}”`:"Đã bỏ lưu")};
+function renderSaved(){
+  const bar=$("#savedBar");const items=saved.map(id=>siteData.find(x=>x.id===id)).filter(Boolean);
+  bar.classList.toggle("show",items.length>0);
+  bar.innerHTML=items.length?`<svg class="ico"><use href="#i-heart"/></svg><b>Danh sách đã lưu (${items.length}):</b>`+items.map(i=>`<button data-open="${i.id}">${esc(i.title)}</button>`).join(""):"";
+  bar.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>openDetailModal(b.dataset.open,b));
+}
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2200)}
+
+/* =========================================================
+   4. KIỂM TRA BIỂU MẪU
+   ========================================================= */
+function check(input,ok){const f=input.closest(".field");f.classList.toggle("invalid",!ok);input.setAttribute("aria-invalid",!ok);return ok}
+function validateForm(form,extra){
+  let ok=true,first=null;
+  form.querySelectorAll("input:not([type=radio]),select,textarea").forEach(i=>{
+    const v=i.value.trim();let good=i.checkValidity()&&(!i.required||v.length>0);
+    if(i.minLength>0&&v.length&&v.length<i.minLength)good=false;
+    if(!check(i,good)){ok=false;first=first||i}
+  });
+  if(extra){const r=extra();if(r!==true){ok=false;first=first||r}}
+  if(first)first.focus();return ok;
+}
+function showAlert(el,msg,good=true){el.textContent=msg;el.className="alert show "+(good?"ok":"bad")}
+document.addEventListener("input",e=>{const f=e.target.closest&&e.target.closest(".field.invalid");if(f&&e.target.checkValidity())f.classList.remove("invalid")});
+
+$("#contactForm").addEventListener("submit",e=>{e.preventDefault();const f=e.target,a=$("#contactAlert");
+  if(!validateForm(f)){showAlert(a,"Vui lòng kiểm tra lại các trường được đánh dấu.",false);return}
+  showAlert(a,`Cảm ơn ${$("#contactName").value.trim()}! Liên hệ của bạn đã được ghi nhận (mô phỏng – chưa gửi lên máy chủ).`);f.reset()});
+$("#feedbackForm").addEventListener("submit",e=>{e.preventDefault();const f=e.target,a=$("#feedbackAlert");
+  const rateOk=()=>{const r=f.querySelector("input[name=rate]:checked");$("#rateErr").closest(".field").classList.toggle("invalid",!r);return r?true:$("#r5")};
+  const okForm=validateForm(f,rateOk);
+  if(!okForm){showAlert(a,"Vui lòng hoàn thành các trường bắt buộc.",false);return}
+  const r=f.querySelector("input[name=rate]:checked").value;
+  showAlert(a,`Cảm ơn bạn đã đánh giá ${r}/5 sao cho mục “${$("#fbGroup").value}”. Góp ý đã được ghi nhận (mô phỏng).`);f.reset()});
+
+/* Tabs liên hệ/góp ý */
+const ctabs=[$("#tab-contact"),$("#tab-feedback")];
+function setCTab(i){ctabs.forEach((t,j)=>{t.setAttribute("aria-selected",i===j);t.tabIndex=i===j?0:-1});$("#contactForm").hidden=i!==0;$("#feedbackForm").hidden=i!==1}
+ctabs.forEach((t,i)=>{t.onclick=()=>setCTab(i);t.onkeydown=e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){const n=1-i;setCTab(n);ctabs[n].focus()}}});
+
+/* =========================================================
+   5. MENU, CAROUSEL, CUỘN
+   ========================================================= */
+const navT=$("#navToggle"),nav=$("#mainNav");
+function closeNav(){nav.classList.remove("open");navT.setAttribute("aria-expanded","false")}
+navT.onclick=()=>{const o=nav.classList.toggle("open");navT.setAttribute("aria-expanded",o)};
+nav.addEventListener("click",e=>{if(e.target.closest("a"))closeNav()});
+
+const sectionsIO=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){$$(".nav-links a").forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+en.target.id))}})},{rootMargin:"-45% 0px -50% 0px"});
+["trang-chu","gioi-thieu","diem-den","van-hoa-le-hoi","am-thuc","tin-tuc","lien-he"].forEach(id=>sectionsIO.observe(document.getElementById(id)));
+
+// Carousel
+const track=$("#slides"),slides=$$(".slide"),dots=$("#dots");let idx=0,timer;
+slides.forEach((_,i)=>{const b=document.createElement("button");b.setAttribute("aria-label","Đến ảnh "+(i+1));b.onclick=()=>go(i);dots.appendChild(b)});
+function go(i){idx=(i+slides.length)%slides.length;track.scrollTo({left:track.clientWidth*idx,behavior:"smooth"});markDots()}
+function markDots(){[...dots.children].forEach((d,j)=>d.setAttribute("aria-current",j===idx))}
+track.addEventListener("scroll",()=>{clearTimeout(track._t);track._t=setTimeout(()=>{idx=Math.round(track.scrollLeft/track.clientWidth);markDots()},80)});
+$("#prevSlide").onclick=()=>{go(idx-1);restart()};$("#nextSlide").onclick=()=>{go(idx+1);restart()};
+track.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();go(idx+1);restart()}if(e.key==="ArrowLeft"){e.preventDefault();go(idx-1);restart()}});
+const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function restart(){clearInterval(timer);if(!reduce)timer=setInterval(()=>go(idx+1),6000)}
+$(".hero").addEventListener("mouseenter",()=>clearInterval(timer));$(".hero").addEventListener("mouseleave",restart);
+$(".hero").addEventListener("focusin",()=>clearInterval(timer));
+markDots();restart();
+
+// To top
+const tt=$("#toTop");window.addEventListener("scroll",()=>tt.classList.toggle("show",scrollY>600),{passive:true});
+tt.onclick=()=>{scrollTo({top:0,behavior:reduce?"auto":"smooth"});$(".brand").focus()};
+
+renderAllSections();renderSaved();
+</script>
+</body>
+</html>
